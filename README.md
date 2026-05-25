@@ -331,6 +331,7 @@ cd health_api
 git init
 git add .
 git commit -m "feat: health check API with go-zero"
+git branch -M main
 git remote add origin <your-repo-url>
 git push -u origin main
 ```
