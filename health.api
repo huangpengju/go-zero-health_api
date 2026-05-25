@@ -1,0 +1,30 @@
+syntax = "v1"
+
+info (
+	title:       "健康API"
+	description: "健康检测和就绪探测API"
+	author:      "HPJ"
+	version:     "v1"
+)
+
+type HealthResp {
+	Status  string `json:"status"`
+	Version string `json:"version"`
+	Name    string `json:"name"`
+}
+
+type ReadyResp {
+	Ready  bool              `json:"ready"`
+	Checks map[string]string `json:"checks"`
+}
+
+service Health_api {
+	@doc "Service health check"
+	@handler Health
+	get /health returns (HealthResp)
+
+	@doc "Readiness check"
+	@handler Ready
+	get /ready returns (ReadyResp)
+}
+

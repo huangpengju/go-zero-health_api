@@ -1,0 +1,14 @@
+Name: health_api
+Host: 0.0.0.0
+Port: 8899
+Timeout: 5000
+
+Log:
+  ServiceName: health_api
+  Mode: console
+  Level: debug
+
+Version: "1.0.0-dev"
+
+DB:
+  DataSource: ""

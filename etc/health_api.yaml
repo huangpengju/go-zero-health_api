@@ -1,0 +1,27 @@
+# 服务名称，会出现在日志与 /health 响应中
+Name: Health_api1
+
+# 监听地址，0.0.0.0 表示所有网卡
+Host: 0.0.0.0
+
+# 监听端口，可通过环境变量覆盖: set HEALTH_PORT=9000 并在下方改为 Port: ${HEALTH_PORT}
+Port: 8888
+
+# HTTP 请求超时（毫秒）
+Timeout: 3000
+
+Log:
+  ServiceName: health_api_log
+  # Mode: console | file | volume
+  Mode: console
+  Level: info
+
+ # 应用版本，可通过 APP_VERSION 环境变量覆盖
+Version: "1.0.2"
+
+
+# 可选 DB 就绪检查；留空则 /ready 跳过 db ping
+DB:
+  DataSource: "root:**_123456@tcp(127.0.0.1)/chitchat?parseTime=true"
+#  DataSource: ""
+# DataSource 为空时跳过 DB 就绪检查；示例: user:pass@tcp(127.0.0.1:3306)/dbname?parseTime=true
